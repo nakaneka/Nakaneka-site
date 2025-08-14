@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Canecas Personalizadas — Faça do seu jeito</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b0c10;
+      --card: #0f1117;
+      --muted: #a7b0c0;
+      --text: #e7ebf3;
+      --brand: #8b5cf6; /* roxo */
+      --brand-2: #22d3ee; /* ciano */
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(2, 6, 23, .45);
+    }
+    *{ box-sizing: border-box; }
+    html,body{ margin:0; padding:0; background: radial-gradient(1200px 600px at 20% -10%, rgba(139,92,246,.25), transparent 60%), linear-gradient(180deg, #0b0c10 0%, #0a0b0e 100%); color: var(--text); font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    a{ color: inherit; text-decoration: none; }
+    img{ max-width: 100%; display:block; }
+    .container{ width: min(1200px, 94vw); margin: 0 auto; }
+
+    /* Header */
+    header{ position: sticky; top:0; z-index: 50; backdrop-filter: blur(10px); background: rgba(11,12,16,.6); border-bottom: 1px solid rgba(255,255,255,.06); }
+    .nav{ display:flex; align-items:center; justify-content:space-between; padding: 14px 0; }
+    .brand{ display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.4px; }
+    .brand .logo{ width:34px; height:34px; border-radius: 10px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); display:grid; place-items:center; box-shadow: var(--shadow); }
+    .brand .logo svg{ width:20px; height:20px; }
+    .nav a.cta{ padding:10px 16px; border-radius: 999px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); font-weight:600; }
+
+    /* Hero */
+    .hero{ display:grid; grid-template-columns: 1.2fr .8fr; gap: 32px; align-items:center; padding: 56px 0 28px; }
+    .hero h1{ font-size: clamp(28px, 4vw, 48px); line-height: 1.05; margin:0 0 12px; }
+    .hero p{ color: var(--muted); font-size: clamp(14px, 1.5vw, 18px); margin: 0 0 18px; }
+    .badges{ display:flex; gap:12px; flex-wrap: wrap; margin: 18px 0 26px; }
+    .badge{ padding: 8px 12px; border-radius: 999px; border:1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.03); font-size: 12px; color: #cfe3ff; }
+    .card{ background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .hero-card{ padding: 22px; }
+    .hero-illus{ aspect-ratio: 1 / 1; border-radius: var(--radius); background: radial-gradient(400px 200px at 70% 20%, rgba(34,211,238,.2), transparent 60%), radial-gradient(400px 200px at 30% 80%, rgba(139,92,246,.25), transparent 60%), #10131a; border:1px solid rgba(255,255,255,.06); display:grid; place-items:center; position:relative; overflow:hidden; }
+    .hero-illus:before{ content:""; position:absolute; inset: -40%; background: conic-gradient(from 0deg at 50% 50%, rgba(139,92,246,.2), rgba(34,211,238,.12), transparent, rgba(34,211,238,.12), rgba(139,92,246,.2)); filter: blur(30px); animation: spin 18s linear infinite; opacity:.8; }
+    @keyframes spin{ to{ transform: rotate(360deg); } }
+
+    /* Features */
+    .features{ display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin: 26px 0 50px; }
+    .feature{ padding:18px; }
+    .feature h3{ margin: 12px 0 4px; font-size: 18px; }
+    .muted{ color: var(--muted); font-size: 14px; }
+
+    /* Calculator + Steps */
+    .grid{ display:grid; grid-template-columns: 1fr .9fr; gap: 22px; }
+    .section-title{ font-size: 22px; margin: 0 0 10px; }
+    .calc{ padding: 18px; }
+    .row{ display:grid; gap:10px; margin: 10px 0 14px; }
+    label{ font-weight: 600; font-size: 14px; }
+    select,input[type="number"],input[type="text"],button{ width:100%; padding:12px 12px; border-radius: 12px; border:1px solid rgba(255,255,255,.12); background:#0d1016; color:var(--text); outline:none; }
+    select:focus, input:focus{ border-color: var(--brand-2); box-shadow: 0 0 0 3px rgba(34,211,238,.15); }
+    .inline{ display:flex; gap:10px; }
+    .inline>*{ flex:1; }
+    .pill{ display:flex; align-items:center; gap:8px; padding: 10px 12px; background: rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius: 12px; }
+
+    .price-box{ display:grid; gap:10px; background: linear-gradient(180deg, rgba(34,211,238,.08), rgba(139,92,246,.08)); border:1px solid rgba(255,255,255,.1); padding: 16px; border-radius: 14px; }
+    .price-line{ display:flex; align-items:center; justify-content:space-between; }
+    .total{ font-size: 22px; font-weight: 700; }
+
+    .steps{ padding: 18px; }
+    .steps ol{ margin: 0; padding-left: 18px; }
+    .steps li{ margin: 8px 0; }
+
+    /* FAQ */
+    .faq{ margin: 40px 0; display:grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
+    .faq .q{ padding: 18px; }
+
+    /* Footer */
+    footer{ border-top:1px solid rgba(255,255,255,.06); margin-top: 50px; }
+    .foot{ padding: 28px 0; display:flex; align-items:center; justify-content:space-between; gap: 10px; flex-wrap: wrap; }
+    .foot small{ color: var(--muted); }
+
+    /* Responsive */
+    @media (max-width: 990px){
+      .hero{ grid-template-columns: 1fr; }
+      .grid{ grid-template-columns: 1fr; }
+      .features{ grid-template-columns: 1fr; }
+      .faq{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 8h12v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8z"/>
+            <path d="M16 10h2a3 3 0 0 1 0 6h-2"/>
+          </svg>
+        </div>
+        <span>Canecas do Seu Jeito</span>
+      </div>
+      <nav class="actions">
+        <a href="#orcamento" class="cta">Fazer orçamento</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="container hero">
+    <div>
+      <div class="badge">Brindes corporativos • Presentes personalizados • Eventos</div>
+      <h1>Canecas personalizadas <span style="background: linear-gradient(90deg,var(--brand),var(--brand-2)); -webkit-background-clip:text; background-clip:text; color: transparent;">do seu jeito</span>.</h1>
+      <p>
+        Nós criamos canecas com a identidade da sua empresa, time ou evento: nome, logo, frase, QR Code e o que mais você imaginar.
+        Você envia a ideia e nós produzimos a arte com qualidade profissional.
+      </p>
+      <div class="badges">
+        <span class="badge">Arte inclusa</span>
+        <span class="badge">Entrega para todo o Brasil</span>
+        <span class="badge">Descontos por quantidade</span>
+      </div>
+      <div class="card hero-card">
+        <strong>Como funciona:</strong>
+        <ul class="muted" style="margin:8px 0 0; padding-left:18px;">
+          <li>Você escolhe modelo, acabamento e quantidade;</li>
+          <li>Fechamos o preço e alinhamos o prazo;</li>
+          <li>Enviamos a <b>arte personalizada</b> para aprovação antes da produção;</li>
+          <li>Produção e envio com rastreio.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="hero-illus">
+      <!-- uma "vitrine" abstrata elegante -->
+      <svg viewBox="0 0 320 320" width="72%" aria-hidden="true">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1">
+            <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.9"/>
+          </linearGradient>
+        </defs>
+        <rect x="40" y="90" width="180" height="130" rx="18" fill="#0e1219" stroke="rgba(255,255,255,.1)"/>
+        <rect x="50" y="100" width="160" height="16" rx="8" fill="url(#g1)" />
+        <rect x="50" y="126" width="160" height="70" rx="10" fill="#0f1522" stroke="rgba(255,255,255,.06)"/>
+        <circle cx="250" cy="150" r="58" fill="url(#g1)" opacity=".25"/>
+        <path d="M245 120q40 10 40 40t-40 40" fill="none" stroke="url(#g1)" stroke-width="12" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="container features">
+    <div class="card feature">
+      <div class="pill">💼 <strong>Corporativo</strong></div>
+      <h3>Identidade da sua marca</h3>
+      <p class="muted">Aplicamos logotipo, cores, slogan e até QR Code para campanhas, integração com kits de boas-vindas e eventos.</p>
+    </div>
+    <div class="card feature">
+      <div class="pill">🎁 <strong>Presentes</strong></div>
+      <h3>Datas especiais</h3>
+      <p class="muted">Lembranças para formaturas, dia dos professores, casamentos e aniversários. Arte exclusiva para cada ocasião.</p>
+    </div>
+    <div class="card feature">
+      <div class="pill">🔥 <strong>Qualidade</strong></div>
+      <h3>Impressão premium</h3>
+      <p class="muted">Canecas de 300–450 ml com acabamento brilho, fosco premium ou termossensível (mágica). Duráveis e com cores vivas.</p>
+    </div>
+  </section>
+
+  <!-- Calculator & Steps -->
+  <section id="orcamento" class="container grid">
+    <!-- Calculator -->
+    <div class="card calc">
+      <h2 class="section-title">Monte seu orçamento</h2>
+      <p class="muted" style="margin:0 0 14px">Defina as opções abaixo. A arte será feita por nós após o contato.</p>
+
+      <div class="row">
+        <label for="texto">Texto principal (ex.: nome da empresa)</label>
+        <input id="texto" type="text" maxlength="40" placeholder="Ex.: ACME Tecnologia" />
+      </div>
+
+      <div class="inline">
+        <div class="row">
+          <label for="tamanho">Tamanho</label>
+          <select id="tamanho">
+            <option value="300|39.9">300 ml — R$ 39,90</option>
+            <option value="350|44.9">350 ml — R$ 44,90</option>
+            <option value="450|54.9">450 ml — R$ 54,90</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="acabamento">Acabamento</label>
+          <select id="acabamento">
+            <option value="gloss|0">Brilho — +R$ 0,00</option>
+            <option value="matte|6">Fosco premium — +R$ 6,00</option>
+            <option value="magic|14">Termossensível (mágica) — +R$ 14,00</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="inline">
+        <div class="row">
+          <label for="quantidade">Quantidade</label>
+          <input id="quantidade" type="number" min="1" value="1" />
+        </div>
+        <div class="row">
+          <label for="caixa">Caixa presente (+R$ 9,50 / un)</label>
+          <select id="caixa">
+            <option value="nao">Não</option>
+            <option value="sim">Sim</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="expresso">Produção expressa (+R$ 39,90 por pedido)</label>
+        <select id="expresso">
+          <option value="nao">Não</option>
+          <option value="sim">Sim</option>
+        </select>
+      </div>
+
+      <div class="price-box" aria-live="polite">
+        <div class="price-line"><span>Preço unitário estimado</span><strong id="unitario">R$ 39,90</strong></div>
+        <div class="price-line"><span>Desconto por quantidade</span><strong id="desconto">0%</strong></div>
+        <div class="price-line"><span>Produção expressa</span><strong id="expressoValor">R$ 0,00</strong></div>
+        <div class="price-line total"><span>Total estimado</span><span id="total">R$ 39,90</span></div>
+      </div>
+
+      <div class="row">
+        <button id="btnWpp">Finalizar pelo WhatsApp</button>
+      </div>
+      <small class="muted">Você será redirecionado para o WhatsApp com o resumo do pedido. Arte e detalhes serão combinados no chat.</small>
+    </div>
+
+    <!-- Steps / What we do -->
+    <div class="card steps">
+      <h2 class="section-title">O que nossa empresa faz</h2>
+      <ol>
+        <li><strong>Criação de arte</strong> com base na sua identidade visual (logotipo, paleta, tipografia). Enviamos prévia para aprovação.</li>
+        <li><strong>Personalização completa</strong>: nome, frase, QR Code, numeração, alça direita/esquerda, embalagens para presente.</li>
+        <li><strong>Produção profissional</strong>: impressão de alta durabilidade, cores vivas e acabamento premium.</li>
+        <li><strong>Logística</strong> com rastreio e prazos alinhados conforme sua necessidade. Atendemos todo o Brasil.</li>
+      </ol>
+      <div style="height:14px"></div>
+      <h3 style="margin:8px 0">Prazos e descontos</h3>
+      <p class="muted">Descontos progressivos: 10+ unidades (7%), 20+ (12%), 50+ (18%). Prazo padrão 5–7 dias úteis após aprovação da arte. Produção expressa disponível.</p>
+      <div style="height:12px"></div>
+      <div class="pill">📞 Atendimento direto no WhatsApp: <a href="https://wa.me/5531997303545" target="_blank" rel="noopener" style="font-weight:700">(31) 99730-3545</a></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="container faq">
+    <div class="card q">
+      <h3>Como envio meu logo?</h3>
+      <p class="muted">Pelo WhatsApp após clicar em “Finalizar pelo WhatsApp”. Diga também suas cores e referências; nós montamos a arte.</p>
+    </div>
+    <div class="card q">
+      <h3>Posso pedir amostra?</h3>
+      <p class="muted">Sim, fazemos 1 unidade de amostra (sem desconto progressivo). Consulte prazos.</p>
+    </div>
+    <div class="card q">
+      <h3>Quais formas de pagamento?</h3>
+      <p class="muted">Pix, cartão e boleto para CNPJ. Emitimos NF-e quando solicitado.</p>
+    </div>
+    <div class="card q">
+      <h3>Vocês entregam para minha cidade?</h3>
+      <p class="muted">Enviamos para todo o Brasil com código de rastreio. Retirada local sob consulta.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container foot">
+      <small>© <span id="year"></span> Canecas do Seu Jeito — Todos os direitos reservados.</small>
+      <small>Contato: <a href="https://wa.me/5531997303545" target="_blank" rel="noopener">WhatsApp (31) 99730-3545</a></small>
+    </div>
+  </footer>
+
+  <script>
+    const brl = (v)=> v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+
+    const tamanhoEl = document.getElementById('tamanho');
+    const acabamentoEl = document.getElementById('acabamento');
+    const quantidadeEl = document.getElementById('quantidade');
+    const caixaEl = document.getElementById('caixa');
+    const expressoEl = document.getElementById('expresso');
+    const textoEl = document.getElementById('texto');
+
+    const unitarioEl = document.getElementById('unitario');
+    const descontoEl = document.getElementById('desconto');
+    const expressoValorEl = document.getElementById('expressoValor');
+    const totalEl = document.getElementById('total');
+
+    function getValues(){
+      const [sizeKey, baseStr] = tamanhoEl.value.split('|');
+      const base = parseFloat(baseStr);
+      const [finishKey, addStr] = acabamentoEl.value.split('|');
+      const add = parseFloat(addStr);
+      const qty = Math.max(1, parseInt(quantidadeEl.value || '1', 10));
+      const box = caixaEl.value === 'sim';
+      const rush = expressoEl.value === 'sim';
+      return { sizeKey, base, finishKey, add, qty, box, rush };
+    }
+
+    function discountFor(q){
+      if (q >= 50) return 0.18;
+      if (q >= 20) return 0.12;
+      if (q >= 10) return 0.07;
+      return 0;
+    }
+
+    function recalc(){
+      const v = getValues();
+      const unit = v.base + v.add + (v.box ? 9.5 : 0);
+      const disc = discountFor(v.qty);
+      const rush = v.rush ? 39.9 : 0;
+      const total = unit * v.qty * (1 - disc) + rush;
+
+      unitarioEl.textContent = brl(unit);
+      descontoEl.textContent = Math.round(disc*100) + '%';
+      expressoValorEl.textContent = brl(rush);
+      totalEl.textContent = brl(total);
+      return { unit, disc, rush, total };
+    }
+
+    ['change','keyup','input'].forEach(ev => {
+      [tamanhoEl, acabamentoEl, quantidadeEl, caixaEl, expressoEl, textoEl].forEach(el => el.addEventListener(ev, recalc));
+    });
+    recalc();
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.getElementById('btnWpp').addEventListener('click', function(){
+      const v = getValues();
+      const price = recalc();
+      const lines = [
+        'Olá! Gostaria de finalizar um pedido de canecas.',
+        `Texto/tema: ${textoEl.value || 'a definir'}`,
+        `Tamanho: ${v.sizeKey} ml`,
+        `Acabamento: ${({gloss:'Brilho', matte:'Fosco premium', magic:'Termossensível'})[v.finishKey]}`,
+        `Caixa presente: ${v.box ? 'Sim' : 'Não'}`,
+        `Produção expressa: ${v.rush ? 'Sim' : 'Não'}`,
+        `Quantidade: ${v.qty} un`,
+        `Preço unitário estimado: ${unitarioEl.textContent}`,
+        `Desconto aplicado: ${descontoEl.textContent}`,
+        `Total estimado: ${totalEl.textContent}`,
+        '',
+        'Podem criar a arte conforme essas infos? Obrigado(a)!'
+      ];
+      const msg = encodeURIComponent(lines.join('\n'));
+      const phone = '5531997303545';
+      window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+    });
+  </script>
+</body>
+</html>
